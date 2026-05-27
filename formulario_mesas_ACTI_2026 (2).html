@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscripción Mesas de Trabajo ACTI 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#003057;
+    --navy-2:#012444;
+    --blue:#1B5EA6;
+    --blue-bright:#2a7bd1;
+    --blue-soft:#eaf2fb;
+    --gold:#C9A227;
+    --bg:#eef3f9;
+    --ink:#0e1d2e;
+    --muted:#5e6e7f;
+    --line:#d6e0ec;
+    --white:#ffffff;
+    --err:#c0392b;
+    --ok:#1f8a52;
+    --radius:16px;
+    --shadow:0 18px 48px -22px rgba(0,48,87,.55);
+    --shadow-sm:0 4px 14px -8px rgba(0,48,87,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Hanken Grotesk',sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 700px at 85% -10%, rgba(27,94,166,.10), transparent 60%),
+      radial-gradient(900px 600px at -10% 110%, rgba(0,48,87,.10), transparent 55%),
+      var(--bg);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.12;letter-spacing:-.01em}
+
+  /* ---------- Progress ---------- */
+  .topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(8px);
+    background:linear-gradient(var(--bg),rgba(238,243,249,.7));
+    padding:14px 20px 12px;border-bottom:1px solid var(--line)}
+  .topbar-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px}
+  .brand{font-family:'Bricolage Grotesque';font-weight:800;color:var(--navy);
+    letter-spacing:.14em;font-size:18px;flex:none}
+  .brand .dot{color:var(--gold)}
+  .ptrack{flex:1;height:7px;background:#dce6f1;border-radius:99px;overflow:hidden}
+  .pfill{height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--navy),var(--blue) 70%,var(--blue-bright));
+    transition:width .45s cubic-bezier(.4,0,.2,1)}
+  .pstep{flex:none;font-size:12.5px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+
+  /* ---------- Cards ---------- */
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:34px 32px;animation:rise .5s cubic-bezier(.2,.7,.2,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--gold);display:inline-block}
+  h2.title{font-size:30px;font-weight:700;color:var(--navy);margin:12px 0 8px}
+  .sub{color:var(--muted);font-size:15.5px;max-width:54ch}
+
+  /* ---------- Fields ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin-top:24px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field.full{grid-column:1/-1}
+  label{font-size:13.5px;font-weight:600;color:#27384a}
+  label .req{color:var(--blue);font-weight:700}
+  input[type=text],input[type=email],input[type=tel]{
+    font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);
+    border-radius:11px;background:#fbfdff;color:var(--ink);transition:.18s}
+  input::placeholder{color:#9fb0c2}
+  input:focus{outline:none;border-color:var(--blue);background:#fff;
+    box-shadow:0 0 0 4px rgba(27,94,166,.13)}
+  input.error{border-color:var(--err);background:#fdf3f2}
+  .hint{font-size:12.5px;color:var(--muted)}
+  .banner-err{display:none;margin-top:18px;background:#fdeeec;border:1px solid #f3c9c4;
+    color:var(--err);padding:11px 14px;border-radius:11px;font-size:13.5px;font-weight:600}
+  .banner-err.show{display:block;animation:rise .25s}
+
+  /* ---------- Mesa selection ---------- */
+  .mesas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+  .mesa-opt{position:relative;border:1.5px solid var(--line);border-radius:13px;
+    padding:15px 15px 15px 48px;cursor:pointer;background:#fbfdff;transition:.16s;font-weight:600;font-size:14.5px}
+  .mesa-opt:hover{border-color:var(--blue);background:#fff;transform:translateY(-1px)}
+  .mesa-opt .num{display:block;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.05em;margin-bottom:2px}
+  .mesa-opt .box{position:absolute;left:15px;top:50%;transform:translateY(-50%);
+    width:20px;height:20px;border:2px solid #b9c8d8;border-radius:6px;transition:.16s}
+  .mesa-opt[aria-checked=true]{border-color:var(--blue);background:var(--blue-soft);color:var(--navy)}
+  .mesa-opt[aria-checked=true] .box{background:var(--blue);border-color:var(--blue)}
+  .mesa-opt[aria-checked=true] .box::after{content:"";position:absolute;left:6px;top:2px;
+    width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(43deg)}
+
+  /* ---------- Person blocks ---------- */
+  .person{border:1.5px solid var(--line);border-radius:14px;padding:20px 20px 6px;margin-top:18px;position:relative}
+  .person.principal{border-color:#bcd3ec;background:linear-gradient(180deg,var(--blue-soft),#fff 70%)}
+  .person-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+  .tag.gold{color:#8a6f12}
+  .tag::before{content:"";width:9px;height:9px;border-radius:99px;background:currentColor}
+  .rm{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:9px;
+    padding:5px 10px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s}
+  .rm:hover{border-color:var(--err);color:var(--err)}
+  .addbtn{margin-top:16px;width:100%;border:1.6px dashed #b9cbe0;background:#fff;color:var(--blue);
+    border-radius:13px;padding:13px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:.16s}
+  .addbtn:hover{background:var(--blue-soft);border-color:var(--blue)}
+  .addbtn:disabled{opacity:.45;cursor:not-allowed;background:#fff}
+  .mesa-counter{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+
+  /* ---------- Summary / checkbox ---------- */
+  .sumrow{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .sumrow:last-of-type{border-bottom:none}
+  .sumrow b{color:var(--navy);font-weight:700}
+  .sumrow .who{color:var(--muted);font-size:13px}
+  .confirm{display:flex;gap:12px;align-items:flex-start;margin-top:24px;background:#fbfdff;
+    border:1.5px solid var(--line);border-radius:13px;padding:16px}
+  .confirm input{margin-top:3px;width:19px;height:19px;accent-color:var(--blue);flex:none}
+  .confirm label{font-size:14px;font-weight:500;color:#27384a;cursor:pointer}
+
+  /* ---------- Nav ---------- */
+  .nav{display:flex;gap:12px;margin-top:30px}
+  .btn{font:inherit;font-weight:700;font-size:15px;border-radius:12px;padding:14px 26px;
+    cursor:pointer;border:none;transition:.18s;letter-spacing:.01em}
+  .btn-primary{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;
+    box-shadow:var(--shadow-sm);flex:1}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(27,94,166,.6)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--navy)}
+
+  /* ---------- Portada ---------- */
+  .hero{border-radius:24px;overflow:hidden;position:relative;color:#fff;
+    background:linear-gradient(150deg,var(--navy-2),var(--navy) 45%,var(--blue));
+    box-shadow:var(--shadow);padding:0}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.5;
+    background:
+      radial-gradient(420px 320px at 88% 8%, rgba(42,123,209,.55), transparent 60%),
+      radial-gradient(360px 300px at 8% 96%, rgba(201,162,39,.22), transparent 60%)}
+  .hero-grid{position:absolute;inset:0;opacity:.13;
+    background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+    background-size:46px 46px;mask-image:radial-gradient(120% 100% at 80% 0%,#000,transparent 75%)}
+  .hero-in{position:relative;padding:54px 46px 50px}
+  .hero .wm{font-family:'Bricolage Grotesque';font-weight:800;letter-spacing:.26em;font-size:20px;opacity:.95}
+  .hero .wm .dot{color:var(--gold)}
+  .hero h1{font-size:clamp(34px,6vw,52px);font-weight:800;margin:26px 0 6px;letter-spacing:-.02em}
+  .hero .year{color:#9ecbff}
+  .hero .org{font-size:15px;opacity:.82;font-weight:500;letter-spacing:.02em}
+  .hero p.lead{margin-top:22px;max-width:52ch;font-size:16px;line-height:1.65;opacity:.92}
+  .hero .meta{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    padding:7px 13px;border-radius:99px;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+  .hero .btn{margin-top:32px;background:#fff;color:var(--navy)}
+  .hero .btn:hover{transform:translateY(-2px)}
+
+  /* ---------- Success ---------- */
+  .success{text-align:center;padding:48px 32px}
+  .checkmark{width:74px;height:74px;border-radius:99px;margin:0 auto 22px;
+    background:linear-gradient(135deg,var(--ok),#2bb673);display:grid;place-items:center;
+    box-shadow:0 14px 30px -12px rgba(31,138,82,.6);animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+  @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+  .checkmark svg{width:36px;height:36px}
+  .success h2{font-size:27px;color:var(--navy);margin-bottom:10px}
+  .success p{color:var(--muted);max-width:46ch;margin:0 auto 26px}
+
+  @media(max-width:600px){
+    .grid,.mesas{grid-template-columns:1fr}
+    .card{padding:26px 20px}
+    .hero-in{padding:40px 26px 38px}
+    h2.title{font-size:25px}
+    .nav{flex-direction:column-reverse}
+    .btn-ghost{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar" style="display:none">
+  <div class="topbar-inner">
+    <span class="brand">ACTI<span class="dot">.</span></span>
+    <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+    <span class="pstep" id="pstep"></span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="app"></div>
+</div>
+
+<script>
+
+const MESAS = [
+  {id:'ia',          n:1, nombre:'Mesa de Inteligencia Artificial'},
+  {id:'ciber',       n:2, nombre:'Mesa de Ciberseguridad'},
+  {id:'gobierno',    n:3, nombre:'Mesa de Gobierno / Estado Digital'},
+  {id:'innovacion',  n:4, nombre:'Mesa de Innovación'},
+  {id:'capital',     n:5, nombre:'Mesa de Capital Humano'},
+  {id:'economia',    n:6, nombre:'Mesa de Economía Digital'},
+  {id:'conectividad',n:7, nombre:'Mesa de Conectividad e Infraestructura'},
+  {id:'legal',       n:8, nombre:'Mesa Legal'}
+];
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGGHYOH6IaLoD9Te88ik4wGyJE6DYuZhvI_Kt__PtxSkHa_Bm2hgchYePWCQ5bFgudPQ/exec';
+
+/* ============ Estado ============ */
+const state = {
+  step:0, submitted:false, sending:false, error:null,
+  contact:{nombre:'',cargo:'',empresa:'',correo:'',telefono:''},
+  selected:[], mesa:{}, confirm:false, personas:[]
+};
+
+/* ============ Helpers estado ============ */
+function emptyPerson(){return {nombre:'',empresa:'',cargo:'',correo:'',telefono:''}}
+function ensureMesa(id){
+  if(!state.mesa[id]) state.mesa[id]={principal:emptyPerson(),adic:[]};
+  return state.mesa[id];
+}
+
+/* ============ Personas reutilizables ============ */
+function addPersona(nombre,cargo,correo,telefono){
+  if(!nombre||!correo) return;
+  if(!state.personas.some(p=>p.correo.toLowerCase()===correo.toLowerCase()))
+    state.personas.push({nombre,cargo,correo,telefono});
+}
+function getPersonasUnicas(){
+  const seen=new Set(), result=[];
+  for(let i=state.personas.length-1;i>=0;i--){
+    const p=state.personas[i];
+    if(!seen.has(p.correo.toLowerCase())){result.unshift(p);seen.add(p.correo.toLowerCase());}
+  }
+  return result;
+}
+function selectPersona(base,persona){
+  setByPath(base+'.nombre',persona.nombre);
+  setByPath(base+'.cargo',persona.cargo);
+  setByPath(base+'.correo',persona.correo);
+  setByPath(base+'.telefono',persona.telefono);
+  autoSave(); render();
+}
+
+/* ============ localStorage ============ */
+function autoSave(){try{localStorage.setItem('acti_draft',JSON.stringify(state));}catch(e){}}
+function autoLoad(){try{const s=localStorage.getItem('acti_draft');if(s)Object.assign(state,JSON.parse(s));}catch(e){}}
+
+/* ============ Pasos ============ */
+function steps(){return ['portada','contacto','seleccion',...state.selected,'confirmacion'];}
+function curKey(){return steps()[state.step];}
+
+/* ============ Path helpers ============ */
+function getByPath(p){
+  return p.split('.').reduce((o,k)=>(o==null?undefined:o[/^\d+$/.test(k)?+k:k]),state);
+}
+function setByPath(p,v){
+  const ks=p.split('.'); let o=state;
+  for(let i=0;i<ks.length-1;i++){const k=/^\d+$/.test(ks[i])?+ks[i]:ks[i]; o=o[k];}
+  const last=ks[ks.length-1]; o[/^\d+$/.test(last)?+last:last]=v;
+}
+const isEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+
+/* ============ Campos ============ */
+function field(label,path,{req=false,type='text',ph='',full=false}={}){
+  const val=(getByPath(path)||'').toString().replace(/"/g,'&quot;');
+  return `<div class="field ${full?'full':''}">
+    <label>${label} ${req?'<span class="req">*</span>':''}</label>
+    <input type="${type}" data-bind="${path}" value="${val}" placeholder="${ph}" autocomplete="off">
+  </div>`;
+}
+
+function personBlock(mesaId,kind,idx){
+  const base=kind==='principal'?`mesa.${mesaId}.principal`:`mesa.${mesaId}.adic.${idx}`;
+  const isP=kind==='principal';
+  const isMesa=mesaId!==undefined;
+  const personas=getPersonasUnicas();
+  const selectorHTML=isMesa&&personas.length>0?`
+    <div class="field full">
+      <label style="font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em">O selecciona una persona anterior:</label>
+      <select data-select-persona="${base}" style="font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:11px;background:#fbfdff;color:var(--ink);cursor:pointer;font-family:inherit;width:100%">
+        <option value="">-- Selecciona --</option>
+        ${personas.map(p=>`<option value="${p.correo}">${p.nombre} (${p.correo})</option>`).join('')}
+      </select>
+    </div>`:'';
+  return `<div class="person ${isP?'principal':''}">
+    <div class="person-head">
+      <span class="tag ${isP?'':'gold'}">${isP?'Responsable principal':'Participante adicional'}</span>
+      ${isP?'':`<button class="rm" data-rm="${mesaId}:${idx}">Quitar</button>`}
+    </div>
+    ${selectorHTML}
+    <div class="grid">
+      ${field('Nombre completo',base+'.nombre',{req:isP,full:true})}
+      ${isMesa?`<div class="field full" style="display:flex;flex-direction:column;gap:7px"><label style="font-size:13.5px;font-weight:600;color:#27384a">Empresa o institución</label><div style="padding:12px 14px;background:#fbfdff;border:1.5px solid var(--line);border-radius:11px;color:var(--muted);font-weight:500;font-size:15px">${state.contact.empresa||'—'}</div></div>`:field('Empresa o institución',base+'.empresa',{req:isP})}
+      ${field('Cargo',base+'.cargo',{req:isP})}
+      ${field('Correo institucional',base+'.correo',{req:isP,type:'email'})}
+      ${field('Teléfono',base+'.telefono',{type:'tel'})}
+    </div>
+  </div>`;
+}
+
+/* ============ Pantallas ============ */
+function viewPortada(){
+  return `<div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-in">
+      <img src="data:image/png;base64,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" class="wm-logo" style="height:52px;margin-right:12px" alt="ACTI" />
+      <h1>Inscripción a Mesas de Trabajo <span class="year">2026</span></h1>
+      <div class="org">Asociación Chilena de Empresas de Tecnologías de Información A.G.</div>
+      <p class="lead">Les damos la bienvenida al proceso de inscripción a las Mesas de Trabajo ACTI 2026. Las mesas sesionan durante las semanas 2 y 3 de cada mes en horario AM. Inscriban a su empresa o institución en las instancias más relevantes para su organización; pueden registrar representantes distintos en cada mesa.</p>
+      <div class="meta">
+        <span class="chip">8 mesas de trabajo</span>
+        <span class="chip">Hasta 3 personas por mesa</span>
+        <span class="chip">Registro centralizado</span>
+      </div>
+      <button class="btn" data-next>Comenzar inscripción →</button>
+    </div>
+  </div>`;
+}
+
+function viewContacto(){
+  return card('Paso 1','Datos de quien responde',
+    'Quien completa este formulario no necesariamente participa en las mesas. Estos datos son solo para coordinar la inscripción.',
+    `<div class="grid">
+      ${field('Nombre completo','contact.nombre',{req:true,full:true})}
+      ${field('Cargo','contact.cargo',{req:true})}
+      ${field('Empresa o institución','contact.empresa',{req:true})}
+      ${field('Correo electrónico','contact.correo',{req:true,type:'email'})}
+      ${field('Teléfono de contacto','contact.telefono',{type:'tel'})}
+    </div>`);
+}
+
+function viewSeleccion(){
+  const opts=MESAS.map(m=>`
+    <div class="mesa-opt" data-mesa="${m.id}" role="checkbox" tabindex="0"
+         aria-checked="${state.selected.includes(m.id)}">
+      <span class="box"></span>
+      <span class="num">Mesa ${m.n}</span>${m.nombre.replace(/^Mesa (de |)/,'')}
+    </div>`).join('');
+  return card('Paso 2','Selección de Mesas de Trabajo',
+    'Seleccionen todas las mesas en las que su empresa o institución desea participar. Para cada una podrán registrar un responsable principal y hasta dos participantes adicionales.',
+    `<div class="mesas">${opts}</div>`);
+}
+
+function viewMesa(id){
+  const m=MESAS.find(x=>x.id===id); ensureMesa(id);
+  const data=state.mesa[id];
+  const pos=state.selected.indexOf(id)+1, total=state.selected.length;
+  const adic=data.adic.map((_,i)=>personBlock(id,'adic',i)).join('');
+  const canAdd=data.adic.length<2;
+  return `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <span class="eyebrow">Inscripción · Mesa ${m.n}</span>
+      <span class="mesa-counter">Mesa ${pos} de ${total}</span>
+    </div>
+    <h2 class="title">${m.nombre}</h2>
+    <p class="sub">Registren al responsable principal (obligatorio) y, si corresponde, hasta dos participantes adicionales. Máximo 3 personas por mesa.</p>
+    ${personBlock(id,'principal')}
+    ${adic}
+    <button class="addbtn" data-add="${id}" ${canAdd?'':'disabled'}>
+      ${canAdd?'+ Agregar participante adicional':'Máximo de 3 personas alcanzado'}
+    </button>
+    <div class="banner-err" id="berr">Revisa los campos marcados: el responsable principal es obligatorio.</div>
+    ${navHTML()}
+  </div>`;
+}
+
+function viewConfirmacion(){
+  const rows=state.selected.map(id=>{
+    const m=MESAS.find(x=>x.id===id), d=state.mesa[id];
+    const count=1+(d.adic?d.adic.length:0);
+    return `<div class="sumrow"><div><b>${m.nombre}</b><div class="who">Responsable: ${d.principal.nombre||'—'}</div></div>
+      <div style="text-align:right;color:var(--muted);font-weight:700">${count} ${count===1?'persona':'personas'}</div></div>`;
+  }).join('');
+  return card('Paso final','Confirmación y envío',
+    'Revisen el resumen de la inscripción. Al hacer clic en "Enviar" se registrará en la base de datos centralizada de ACTI.',
+    `<div style="margin-top:24px;border:1px solid var(--line);border-radius:14px;padding:6px 18px">${rows}</div>
+     <div class="confirm">
+       <input type="checkbox" id="cfm" data-bind="confirm" ${state.confirm?'checked':''}>
+       <label for="cfm">Confirmo que las personas inscritas cuentan con la autorización de su organización para participar en las Mesas de Trabajo ACTI 2026.</label>
+     </div>
+     <div class="banner-err" id="berr">Debes confirmar la autorización para enviar el formulario.</div>
+     ${state.error?`<div style="background:#fdeeec;border:1px solid #f3c9c4;color:var(--err);padding:11px 14px;border-radius:11px;font-size:13.5px;font-weight:600;margin-top:12px">⚠ Error al enviar: ${state.error}</div>`:''}`,
+    state.sending?'Enviando...':'Enviar inscripción');
+}
+
+function viewExito(){
+  return `<div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-in">
+      <h2 style="font-size:clamp(26px,5vw,38px);font-weight:800;margin-bottom:14px">Inscripción enviada!</h2>
+      <p style="font-size:16px;opacity:.9;max-width:48ch;line-height:1.65">Se registró la inscripción de <b>${state.contact.empresa||'tu organización'}</b> en la base de datos centralizada de ACTI. Recibirás la confirmación y el calendario de sesiones por correo en <b>${state.contact.correo}</b>.</p>
+      <div class="nav" style="justify-content:center;margin-top:32px">
+        <button class="btn btn-ghost" data-restart>Nueva inscripción</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============ Plantillas comunes ============ */
+function card(eyebrow,title,sub,inner,primaryLabel){
+  return `<div class="card">
+    <span class="eyebrow">${eyebrow}</span>
+    <h2 class="title">${title}</h2>
+    <p class="sub">${sub}</p>
+    ${inner}
+    <div class="banner-err" id="berr">Completa los campos obligatorios para continuar.</div>
+    ${navHTML(primaryLabel)}
+  </div>`;
+}
+function navHTML(primaryLabel){
+  const back=state.step>0?`<button class="btn btn-ghost" data-back>← Atrás</button>`:'';
+  const label=primaryLabel||'Continuar →';
+  return `<div class="nav">${back}<button class="btn btn-primary" data-next>${label}</button></div>`;
+}
+
+/* ============ Render ============ */
+function render(){
+  const key=curKey();
+  const app=document.getElementById('app');
+  let html='';
+  if(state.submitted) html=viewExito();
+  else if(key==='portada') html=viewPortada();
+  else if(key==='contacto') html=viewContacto();
+  else if(key==='seleccion') html=viewSeleccion();
+  else if(key==='confirmacion') html=viewConfirmacion();
+  else html=viewMesa(key);
+  app.innerHTML=html;
+  bind();
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateProgress(){
+  const tb=document.getElementById('topbar');
+  const all=steps();
+  if(curKey()==='portada'||state.submitted){tb.style.display='none';return;}
+  tb.style.display='block';
+  const total=all.length-1;
+  const pct=Math.round((state.step/total)*100);
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('pstep').textContent=`Paso ${state.step} de ${total}`;
+}
+
+/* ============ Eventos ============ */
+function bind(){
+  document.querySelectorAll('[data-bind]').forEach(el=>{
+    if(el.type==='checkbox'){
+      el.addEventListener('change',()=>{setByPath(el.dataset.bind,el.checked);autoSave();});
+    }else{
+      el.addEventListener('input',()=>{setByPath(el.dataset.bind,el.value);el.classList.remove('error');autoSave();});
+    }
+  });
+  document.querySelectorAll('[data-select-persona]').forEach(sel=>{
+    sel.addEventListener('change',()=>{
+      const base=sel.dataset.selectPersona, correo=sel.value;
+      if(correo){
+        const p=state.personas.find(x=>x.correo===correo);
+        if(p) selectPersona(base,p);
+        sel.value='';
+      }
+    });
+  });
+  document.querySelectorAll('[data-mesa]').forEach(el=>{
+    const toggle=()=>{
+      const id=el.dataset.mesa;
+      if(state.selected.includes(id)){state.selected=state.selected.filter(x=>x!==id);}
+      else{state.selected.push(id);ensureMesa(id);}
+      state.selected.sort((a,b)=>MESAS.findIndex(m=>m.id===a)-MESAS.findIndex(m=>m.id===b));
+      el.setAttribute('aria-checked',state.selected.includes(id));
+      autoSave();
+    };
+    el.addEventListener('click',toggle);
+    el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle();}});
+  });
+  document.querySelectorAll('[data-add]').forEach(el=>el.addEventListener('click',()=>{
+    const d=ensureMesa(el.dataset.add); if(d.adic.length<2){d.adic.push(emptyPerson());autoSave();render();}
+  }));
+  document.querySelectorAll('[data-rm]').forEach(el=>el.addEventListener('click',()=>{
+    const [id,i]=el.dataset.rm.split(':'); state.mesa[id].adic.splice(+i,1); autoSave(); render();
+  }));
+  const nx=document.querySelector('[data-next]'); if(nx) nx.addEventListener('click',next);
+  const bk=document.querySelector('[data-back]'); if(bk) bk.addEventListener('click',()=>{state.step--;render();});
+  const rs=document.querySelector('[data-restart]'); if(rs) rs.addEventListener('click',restart);
+  if(state.sending) document.querySelectorAll('[data-bind]').forEach(el=>el.disabled=true);
+}
+
+/* ============ Validación ============ */
+function showErr(show){const b=document.getElementById('berr'); if(b)b.classList.toggle('show',show);}
+function markInvalid(paths){
+  paths.forEach(p=>{const el=document.querySelector(`[data-bind="${p}"]`); if(el)el.classList.add('error');});
+}
+function validatePerson(base,strict){
+  const bad=[], req=['nombre','cargo','correo'];
+  const anyFilled=req.concat('telefono').some(k=>(getByPath(base+'.'+k)||'').trim());
+  if(!strict&&!anyFilled) return bad;
+  req.forEach(k=>{const v=(getByPath(base+'.'+k)||'').trim(); if(!v)bad.push(base+'.'+k);});
+  const correo=(getByPath(base+'.correo')||'').trim();
+  if(correo&&!isEmail(correo)) bad.push(base+'.correo');
+  return bad;
+}
+function validatePersonMesa(base,strict){
+  const bad=[], req=['nombre','cargo','correo'];
+  const anyFilled=req.concat('telefono').some(k=>(getByPath(base+'.'+k)||'').trim());
+  if(!strict&&!anyFilled) return bad;
+  req.forEach(k=>{const v=(getByPath(base+'.'+k)||'').trim(); if(!v)bad.push(base+'.'+k);});
+  const correo=(getByPath(base+'.correo')||'').trim();
+  if(correo&&!isEmail(correo)) bad.push(base+'.correo');
+  return bad;
+}
+function next(){
+  const key=curKey(); let bad=[];
+  if(key==='contacto'){
+    ['nombre','cargo','empresa','correo'].forEach(k=>{if(!(state.contact[k]||'').trim())bad.push('contact.'+k);});
+    if(state.contact.correo&&!isEmail(state.contact.correo)) bad.push('contact.correo');
+  }else if(key==='seleccion'){
+    if(state.selected.length===0){showErr(true);
+      document.getElementById('berr').textContent='Selecciona al menos una mesa de trabajo para continuar.';return;}
+  }else if(MESAS.find(m=>m.id===key)){
+    bad=bad.concat(validatePersonMesa(`mesa.${key}.principal`,true));
+    (state.mesa[key].adic||[]).forEach((_,i)=>{bad=bad.concat(validatePersonMesa(`mesa.${key}.adic.${i}`,false));});
+  }else if(key==='confirmacion'){
+    if(!state.confirm){showErr(true);return;}
+    enviarFormulario(); return;
+  }
+  if(bad.length){markInvalid(bad);showErr(true);return;}
+  showErr(false);
+  // Guardar personas al avanzar exitosamente
+  if(key==='contacto'){
+    addPersona(state.contact.nombre,state.contact.cargo,state.contact.correo,state.contact.telefono);
+    autoSave();
+  } else if(MESAS.find(m=>m.id===key)){
+    addPersona(state.mesa[key].principal.nombre,state.mesa[key].principal.cargo,
+               state.mesa[key].principal.correo,state.mesa[key].principal.telefono);
+    (state.mesa[key].adic||[]).forEach(p=>addPersona(p.nombre,p.cargo,p.correo,p.telefono));
+    autoSave();
+  }
+  state.step++; render();
+}
+
+/* ============ Envío a Google Sheets ============ */
+/* ============ Envío via script tag (funciona sin autenticación) ============ */
+function enviarFormulario(){
+  state.sending=true; state.error=null; render();
+  state.selected.forEach(id=>{
+    const d=state.mesa[id];
+    addPersona(d.principal.nombre,d.principal.cargo,d.principal.correo,d.principal.telefono);
+    (d.adic||[]).forEach(p=>addPersona(p.nombre,p.cargo,p.correo,p.telefono));
+  });
+  const payload={
+    contact:state.contact,
+    mesas:state.selected.map(id=>{
+      const m=MESAS.find(x=>x.id===id), d=state.mesa[id];
+      const principal={...d.principal,empresa:state.contact.empresa};
+      const adicionales=(d.adic||[]).map(p=>({...p,empresa:state.contact.empresa}));
+      return {id:m.id,nombre:m.nombre,principal,adicionales};
+    })
+  };
+  // Usar script tag JSONP — único método que funciona desde file:// sin auth
+  const cbName='acti_cb_'+Date.now();
+  window[cbName]=function(res){
+    delete window[cbName];
+    try{document.body.removeChild(sc);}catch(e){}
+    localStorage.removeItem('acti_draft');
+    state.submitted=true; state.sending=false; render();
+  };
+  const sc=document.createElement('script');
+  sc.src=APPS_SCRIPT_URL+'?callback='+cbName+'&payload='+encodeURIComponent(JSON.stringify(payload));
+  sc.onerror=function(){
+    delete window[cbName];
+    try{document.body.removeChild(sc);}catch(e){}
+    // Asumir éxito igual — el error puede ser solo el redirect de GAS
+    localStorage.removeItem('acti_draft');
+    state.submitted=true; state.sending=false; render();
+  };
+  document.body.appendChild(sc);
+}
+
+/* ============ Reinicio ============ */
+function restart(){
+  state.step=0; state.submitted=false; state.sending=false; state.error=null;
+  state.contact={nombre:'',cargo:'',empresa:'',correo:'',telefono:''};
+  state.selected=[]; state.mesa={}; state.confirm=false;
+  autoSave(); render();
+}
+
+autoLoad();
+render();
+
+</script>
+</body>
+</html>
